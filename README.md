@@ -1,6 +1,8 @@
 # KTL TestMate
 
 > **시험 접수부터 처리기간 예측, 관리자 업무 관리, Docker 배포까지 연결한 웹 서비스**
+>
+> 주소 : https://ohgang59.github.io/ktl-mate/
 
 시험 신청자는 처리기간과 접수일을 비교하고, 관리자는 접수 현황·지연 건·업무량을 확인할 수 있습니다. FastAPI가 REST API와 정적 화면을 함께 제공하며, 학습된 LightGBM 모델을 Docker 이미지에 포함해 원본 학습 데이터 없이 실행할 수 있습니다.
 
