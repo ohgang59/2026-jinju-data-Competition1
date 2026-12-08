@@ -1,0 +1,29 @@
+﻿services:
+  testmate:
+    build:
+      context: .
+      args:
+        GIT_SHA: ${GIT_SHA:-unknown}
+        BUILD_DATE: ${BUILD_DATE:-unknown}
+    image: ktl-testmate:${IMAGE_TAG:-latest}
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      AI_PROVIDER: ${AI_PROVIDER:-openai}
+      AI_MODEL: ${AI_MODEL:-gpt-4.1-mini}
+      SEED_DEMO: ${SEED_DEMO:-1}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${HOST_PORT:-5002}:8765"
+    volumes:
+      # The model is packaged in the image; application data survives redeploys.
+      - testmate-db:/app/backend/data
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  testmate-db:
+
